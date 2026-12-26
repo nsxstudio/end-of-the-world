@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>The End of the World — Nischay Soni</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@600;700&family=Poppins:ital,wght@0,500;0,600;1,800&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+  html, body { height: 100%; background: #020307; overflow: hidden; font-family: 'JetBrains Mono', ui-monospace, monospace; color: #e8ecf4; }
+  #st { position: relative; height: 100%; margin: auto; overflow: hidden; background: #020307; perspective: 950px; }
+  #rig, canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #rig { transform-style: preserve-3d; will-change: transform; }
+
+  #mark {
+    position: absolute;
+    right: 5.5%;
+    bottom: 12%;
+    font: italic 800 20px 'Poppins', sans-serif;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, rgba(167, 243, 208, 0.45), rgba(52, 211, 153, 0.14));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    pointer-events: none;
+    z-index: 8;
+  }
+
+  #card {
+    position: absolute;
+    left: 7%;
+    right: 7%;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 28px 22px 24px;
+    border-radius: 22px;
+    background: rgba(10, 13, 26, 0.95);
+    border: 1px solid rgba(52, 211, 153, 0.24);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    text-align: center;
+    z-index: 20;
+  }
+  .badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    background: rgba(16, 185, 129, 0.1);
+    font-size: 10px;
+    letter-spacing: 2.2px;
+    color: #6ee7b7;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 6px;
+  }
+  .sub {
+    display: block;
+    color: #94a3b8;
+    font-size: 11.5px;
+    margin-bottom: 18px;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin: 11px 0;
+    padding: 13px 14px;
+    border: 1px dashed rgba(148, 163, 184, 0.28);
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.5);
+    color: #e2e8f0;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .tag {
+    font-size: 9.5px;
+    letter-spacing: 1.2px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.16);
+    color: #cbd5e1;
+  }
+  .tag.on { background: rgba(16, 185, 129, 0.24); color: #6ee7b7; }
+  button.cta {
+    border: 0;
+    border-radius: 999px;
+    padding: 13px 34px;
+    background: linear-gradient(135deg, #a7f3d0, #38bdf8);
+    font: 700 13px 'JetBrains Mono', monospace;
+    letter-spacing: 2px;
+    color: #050811;
+    margin-top: 12px;
+    cursor: pointer;
+    box-shadow: 0 0 26px rgba(52, 211, 153, 0.35);
+  }
+  button.cta:active { transform: scale(0.96); }
+  small.credit {
+    display: block;
+    margin-top: 18px;
+    color: rgba(148, 163, 184, 0.52);
+    font-size: 10.5px;
+    letter-spacing: 1px;
+  }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div id="st">
+  <div id="rig">
+    <canvas id="gl"></canvas>
+    <canvas id="fx"></canvas>
+  </div>
+  <div id="mark">NSX</div>
+
+  <div id="card">
+    <div id="s1">
+      <div class="badge">✦ INCURSION // END OF THE WORLD ✦</div>
+      <h1>Prepare Scene</h1>
+      <span class="sub">load your soundtrack &amp; cosmic dust</span>
+      <label class="row">
+        <span id="fn">🎵 Select Audio (.mp3)</span>
+        <span class="tag" id="ftag">OPTIONAL</span>
+        <input id="file" type="file" accept="audio/*" hidden>
+      </label>
+      <div class="row" id="sp">
+        <span>✨ Temporal Sparks</span>
+        <span class="tag on" id="sptag">ON</span>
+      </div>
+      <button class="cta" id="next">CONTINUE →</button>
+      <small class="credit">made with code • Nischay Soni</small>
+    </div>
+
+    <div id="s2" hidden>
+      <div class="badge">✦ CODED BY NISCHAY SONI ✦</div>
+      <h1>End of the World</h1>
+      <span class="sub">reactor • tear • incursion • yggdrasil</span>
+      <button class="cta" id="go">▶ START</button>
+      <small class="credit">made with code • Nischay Soni</small>
+    </div>
+  </div>
+</div>
+
+<script id="fs" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+uniform vec2 R;
+uniform float T, On, Sp, Z, Roll, Bass;
+uniform vec2 C;
+out vec4 o;
+
+#define PI 3.14159265359
+
+mat2 rot(float a) {
+  float s = sin(a), c = cos(a);
+  return mat2(c, -s, s, c);
+}
+
+float hash(vec3 p) {
+  p = fract(p * 0.3183099 + 0.1);
+  p *= 17.0;
+  return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+}
+
+float noise(vec3 p) {
+  vec3 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x), mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
+    mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x), mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y),
+    f.z
+  );
+}
+
+float fbm(vec3 p) {
+  float v = 0.0, a = 0.52;
+  for (int i = 0; i < 4; i++) {
+    v += a * noise(p);
+    p = p * 2.04 + 7.13;
+    a *= 0.5;
+  }
+  return v;
+}
+
+float ss(float a, float b, float x) {
+  float t = clamp((x - a) / (b - a), 0.0, 1.0);
+  return t * t * (3.0 - 2.0 * t);
+}
+
+float sdHeartCentered(vec2 p) {
+  p.x = abs(p.x);
+  p.y += 0.42;
+  if (p.y + p.x > 1.0) {
+    return length(p - vec2(0.25, 0.75)) - 0.35355;
+  }
+  return sqrt(min(dot(p - vec2(0.0, 1.0), p - vec2(0.0, 1.0)),
+                  dot(p - 0.5 * max(p.x + p.y, 0.0), p - 0.5 * max(p.x + p.y, 0.0))))
+         * sign(p.x - p.y);
+}
+
+vec3 arcReactorShader(vec2 w, float t, float bass) {
+  float fade = 1.0 - ss(5.9, 6.9, t);
+  if (fade <= 0.001) return vec3(0.0);
+
+  vec2 p = w / 0.082;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+  vec3 col = vec3(0.0);
+
+  float powerOn = ss(0.22, 1.05, t);
+  float arcSweep = ss(0.18, 0.95, t) * (1.0 - ss(0.85, 1.55, t));
+  float beat = pow(max(0.0, sin(t * 7.2)), 6.0) * 0.18 + bass * 0.10;
+  float flash = exp(-max(t - 0.32, 0.0) * 4.5) * step(0.25, t);
+
+  float rays = pow(abs(cos(a * 12.0 + t * 0.6)), 6.0) * 0.45 + 0.55;
+  col += vec3(0.10, 0.62, 1.0) * exp(-max(r - 0.25, 0.0) * 6.5) * (0.45 * powerOn + beat * 0.9 + flash * 1.8) * rays;
+
+  if (arcSweep > 0.01) {
+    float sparkArc = exp(-abs(r - 0.236 + (noise(vec3(a * 18.0, t * 24.0, 1.0)) - 0.5) * 0.03) * 90.0);
+    float arcMask = ss(-0.4, 0.7, cos(a - t * 9.0));
+    col += vec3(0.45, 0.95, 1.0) * sparkArc * arcMask * arcSweep * 2.4;
+  }
+
+  float shockR = fract(t * 0.65) * 0.65;
+  float shockRing = exp(-abs(r - shockR) * 32.0) * (1.0 - shockR / 0.65) * (0.28 + beat * 0.6) * powerOn;
+  col += vec3(0.35, 0.88, 1.0) * shockRing;
+
+  float rimLit = mix(0.14, 1.0, powerOn);
+  float bezelBand = ss(0.006, 0.0, abs(r - 0.305) - 0.030);
+  float radialBrush = noise(vec3(a * 56.0, r * 340.0, 1.2)) * 0.24 + 0.76;
+  float anisoSpec = pow(abs(cos(a * 2.0 + 0.9 - t * 0.45)), 2.2) * 0.68 + 0.32;
+  vec3 steel = vec3(0.34, 0.40, 0.48) * radialBrush * anisoSpec * rimLit;
+  float innerLip = ss(0.004, 0.0, abs(r - 0.275));
+  float outerLip = ss(0.004, 0.0, abs(r - 0.335));
+  col = mix(col, steel + vec3(0.42, 0.50, 0.60) * (innerLip + outerLip) * rimLit, bezelBand);
+
+  col = mix(col, vec3(0.015, 0.024, 0.038), ss(0.275, 0.268, r));
+
+  float plasmaRing = ss(0.030, 0.016, abs(r - 0.236));
+  float coilWave = cos((a + t * 0.16) * 10.0);
+  float isCopper = ss(0.28, 0.58, coilWave) * ss(0.032, 0.024, abs(r - 0.236));
+  float wireStripes = 0.55 + 0.45 * sin(a * 195.0);
+  float copperSpec = 0.60 + 0.40 * cos(a + 0.8);
+  vec3 copper = vec3(0.88, 0.44, 0.14) * wireStripes * copperSpec * mix(0.18, 1.0, powerOn);
+
+  vec3 plasma = vec3(0.28, 0.86, 1.0) * (1.2 * powerOn + beat * 1.5 + flash * 1.5);
+  col += plasma * plasmaRing * (1.0 - isCopper * 0.88);
+  col = mix(col, copper, isCopper);
+
+  float louver = ss(0.026, 0.019, abs(r - 0.178));
+  float vents = ss(-0.15, 0.45, cos(a * 36.0));
+  col = mix(col, mix(vec3(0.02, 0.08, 0.14), vec3(0.22, 0.76, 0.96) * 0.8 * powerOn, vents), louver);
+
+  float r1 = ss(0.005, 0.001, abs(r - 0.142));
+  float r2 = ss(0.005, 0.001, abs(r - 0.112));
+  col += vec3(0.30, 0.86, 1.0) * (r1 + r2) * 0.95 * powerOn;
+
+  float strutA = abs(sin((a + 0.5236) * 1.5));
+  float struts = ss(0.095, 0.035, strutA) * step(0.082, r) * step(r, 0.268);
+  float strutBevel = ss(0.018, 0.0, abs(strutA - 0.065)) * step(0.082, r) * step(r, 0.268);
+  col = mix(col, (vec3(0.14, 0.19, 0.25) * anisoSpec + vec3(0.42, 0.52, 0.62) * strutBevel) * rimLit, struts * 0.95);
+
+  float coreRim = ss(0.006, 0.001, abs(r - 0.082));
+  col += vec3(0.45, 0.92, 1.0) * coreRim * 1.15 * mix(0.25, 1.0, powerOn);
+  col += vec3(0.24, 0.82, 1.0) * exp(-r * (15.0 - beat * 14.0)) * 0.65 * powerOn;
+
+  float heartFade = 1.0 - ss(3.1, 4.5, t);
+  if (heartFade > 0.01 && r < 0.12) {
+    vec2 hp = p * (13.2 - beat * 2.2);
+    float dH = sdHeartCentered(hp);
+
+    float glassBody = ss(0.015, -0.04, dH);
+    float caustic = fbm(vec3(hp * 6.0, t * 1.4));
+    vec3 glassFill = vec3(0.58, 0.08, 0.20) * glassBody * (0.22 + caustic * 0.30);
+
+    float glassRim = exp(-abs(dH) * 28.0);
+    float innerRim = exp(-abs(dH + 0.055) * 34.0) * 0.58;
+    float specArc = ss(0.16, 0.02, length(hp - vec2(-0.18, 0.22))) * glassBody;
+
+    float pulseWave = fract(t * 1.15);
+    float waveRing = exp(-abs(dH - pulseWave * 0.42) * 36.0) * (1.0 - pulseWave) * 0.72 * powerOn;
+
+    vec3 heartGlass = glassFill * mix(0.35, 1.0, powerOn)
+                    + vec3(1.0, 0.26, 0.42) * (glassRim * (0.45 + powerOn + beat * 2.5) + waveRing)
+                    + vec3(1.0, 0.84, 0.90) * (innerRim + specArc * 1.3) * powerOn;
+
+    col += heartGlass * heartFade;
+  }
+
+  return col * fade;
+}
+
+void planet(inout vec3 col, vec2 p, vec2 c, float r, float seed, vec3 rim, float br) {
+  vec2 q = (p - c) / r;
+  float d = length(q);
+  col += rim * exp(-abs(d - 1.0) * 14.0) * 0.42 * (1.0 - br * 0.85);
+  if (d > 1.0) return;
+
+  vec3 N = vec3(q, sqrt(max(0.0, 1.0 - d * d)));
+  vec3 S = N;
+  float a = T * 0.28 + seed;
+  S.xz = rot(a) * S.xz;
+
+  float cr = fbm(S * 5.2 + seed);
+  if (br > 0.01 && cr < br * 0.88) return;
+
+  float land = ss(0.47, 0.54, fbm(S * 2.5 + seed));
+  float lit = max(dot(N, normalize(vec3(-0.62, 0.48, 0.62))), 0.0);
+
+  vec3 ocean = vec3(0.008, 0.018, 0.048);
+  vec3 ground = mix(vec3(0.04, 0.07, 0.08), vec3(0.09, 0.04, 0.03), step(2.0, seed));
+  vec3 base = mix(ocean, ground, land) * (0.32 + lit * 1.95);
+
+  float cities = ss(0.66, 0.82, noise(S * 38.0)) * land * (1.0 - lit);
+  base += mix(vec3(1.0, 0.75, 0.28), vec3(1.0, 0.42, 0.14), step(2.0, seed)) * cities * 1.65;
+  base += rim * pow(1.0 - N.z, 3.0) * 1.35;
+
+  float vein = ss(0.045, 0.0, abs(cr - br * 0.88 - 0.03)) * ss(0.0, 0.25, br);
+  base += vec3(3.2, 0.9, 0.15) * vein;
+
+  col = base;
+}
+
+vec3 clash(vec2 p) {
+  vec3 col = vec3(0.004, 0.006, 0.014);
+  float hitT = 17.15;
+  float u = clamp((T - 13.8) / (hitT - 13.8), 0.0, 1.0);
+  float app = mix(u, u * u, 0.25);
+
+  float rawPost = max(T - hitT, 0.0);
+  float slowPost = rawPost * 0.54 + max(0.0, rawPost - 1.4) * 0.65;
+  float br = clamp(slowPost / 1.80, 0.0, 1.0);
+
+  if (br < 1.0) {
+    vec2 c2 = mix(vec2(0.32, 0.16), vec2(0.082, 0.024), app);
+    vec2 c1 = mix(vec2(-0.29, -0.14), vec2(-0.092, -0.028), app);
+    planet(col, p, c2, 0.175 * (1.0 - br * 0.35), 4.0, vec3(1.0, 0.30, 0.14), br);
+    planet(col, p, c1, 0.215 * (1.0 - br * 0.35), 1.0, vec3(0.20, 0.68, 1.0), br);
+  }
+
+  float bridge = ss(0.74, 1.0, app) * (1.0 - ss(0.4, 1.3, rawPost));
+  if (bridge > 0.01) {
+    float arcD = length(p * vec2(1.4, 2.6));
+    col += vec3(1.0, 0.55, 0.22) * exp(-arcD * 14.0) * bridge * 1.1;
+  }
+
+  if (rawPost > 0.0) {
+    float flash = exp(-rawPost * 3.6);
+    float ring = exp(-abs(length(p) - slowPost * 0.56) * 26.0) * exp(-rawPost * 1.35);
+    col += vec3(1.0, 0.62, 0.24) * (flash * 1.15 + ring * 0.95);
+  }
+  return col;
+}
+
+vec3 doomEye(vec2 w) {
+  float x = w.x / 0.135;
+  float lid = max(1.0 - x * x, 0.0);
+  float top = 0.048 * lid;
+  float bot = -0.038 * lid;
+  float inEye = ss(0.0, 0.005, top - w.y) * ss(0.0, 0.005, w.y - bot) * step(abs(x), 1.0);
+
+  float pits = fbm(vec3(w * 42.0, 1.5)) * 0.55 + noise(vec3(w * 190.0, 2.2)) * 0.25;
+  float scratch = noise(vec3(w * vec2(25.0, 160.0), 3.7)) * 0.20;
+  float hVal = pits + scratch;
+  vec3 bumpN = normalize(vec3(dFdx(hVal) * 2.8, dFdy(hVal) * 2.8, 1.0));
+  vec3 lightDir = normalize(vec3(-0.68, 0.45, 0.58));
+  float diff = clamp(dot(bumpN, lightDir), 0.12, 1.25);
+  float spec = pow(max(dot(reflect(-lightDir, bumpN), vec3(0.0, 0.0, 1.0)), 0.0), 18.0);
+
+  float hoodMask = ss(0.18, 0.34, w.x - w.y * 0.25);
+  float keyLight = clamp(0.68 - w.x * 1.55 + w.y * 0.45, 0.06, 1.0);
+
+  vec3 iron = vec3(0.16, 0.18, 0.22) * (0.45 + hVal * 0.85) * diff * keyLight * 1.85;
+  iron += vec3(0.55, 0.60, 0.68) * spec * keyLight * 0.55;
+
+  float noseRidge = ss(-0.10, -0.14, w.x) * ss(-0.24, -0.15, w.x);
+  float noseSpec = exp(-abs(w.x + 0.132) * 110.0) * ss(0.18, -0.18, abs(w.y));
+  iron += vec3(0.16, 0.18, 0.22) * noseRidge * diff * 0.9 + vec3(0.75, 0.70, 0.62) * noseSpec * 0.95;
+
+  float browY = 0.056 - abs(w.x + 0.01) * 0.20;
+  float browPlate = ss(0.055, 0.005, abs(w.y - browY - 0.032)) * ss(0.24, 0.14, abs(w.x));
+  float browBottomBevel = exp(-abs(w.y - browY - 0.006) * 200.0) * ss(0.18, 0.10, abs(w.x));
+  iron += vec3(0.18, 0.21, 0.26) * browPlate * diff * keyLight * 1.35 + vec3(0.58, 0.64, 0.74) * browBottomBevel * keyLight;
+
+  float cheekY = -0.056 + w.x * 0.24;
+  float cheekPlate = ss(0.065, 0.005, abs(w.y - cheekY + 0.035)) * ss(0.23, 0.13, abs(w.x));
+  float cheekTopBevel = exp(-abs(w.y - cheekY) * 210.0) * ss(0.18, 0.10, abs(w.x));
+  iron += vec3(0.16, 0.19, 0.24) * cheekPlate * diff * keyLight * 1.3 + vec3(0.62, 0.68, 0.78) * cheekTopBevel * keyLight;
+
+  float cheekGroove = exp(-abs(w.y + 0.115 - w.x * 0.42) * 150.0) * ss(0.22, 0.06, abs(w.x));
+  iron *= (1.0 - cheekGroove * 0.85);
+
+  for (int i = -1; i <= 1; i++) {
+    float rx = float(i) * 0.062 - 0.01;
+    vec2 rvTop = vec2(rx, browY + 0.028);
+    vec2 rvBot = vec2(rx + 0.01, cheekY - 0.026);
+    float dRiv = min(length(w - rvTop), length(w - rvBot));
+    iron += vec3(0.75, 0.80, 0.88) * ss(0.0075, 0.002, dRiv) * keyLight;
+  }
+
+  vec3 hoodCol = vec3(0.03, 0.09, 0.05) * (0.6 + fbm(vec3(w * 45.0, 4.0)) * 0.8);
+  iron = mix(iron, hoodCol, hoodMask * 0.92);
+
+  float socketAO = exp(-length((w - vec2(0.0, 0.004)) * vec2(1.05, 2.2)) * 16.0);
+  iron *= (1.0 - socketAO * 0.88);
+
+  float r = length(w);
+  float an = atan(w.y, w.x);
+  vec3 sclera = vec3(0.24, 0.25, 0.28) * (1.0 - x * x * 0.78);
+  vec3 iris = mix(vec3(0.06, 0.18, 0.14), vec3(0.24, 0.48, 0.34), noise(vec3(an * 22.0, r * 70.0, 3.0))) * (0.45 + ss(0.048, 0.015, r));
+  vec3 eyeCol = mix(sclera, iris, ss(0.050, 0.044, r));
+  eyeCol *= ss(0.017, 0.022, r);
+  eyeCol *= 1.0 - 0.78 * ss(0.028, 0.0, top - w.y);
+  eyeCol += vec3(0.88, 0.96, 1.0) * ss(0.0085, 0.002, length(w - vec2(-0.020, 0.016))) * 1.15;
+
+  vec3 col = mix(iron, eyeCol, inEye);
+  col *= 1.0 - 0.92 * ss(0.007, 0.0, abs(w.y - top)) * step(abs(x), 1.04);
+  col += vec3(0.32, 0.65, 0.82) * ss(0.0038, 0.0, abs(w.y - bot)) * lid * 0.95;
+  return col;
+}
+
+vec3 lokiYggdrasil(vec2 w) {
+  float sceneFade = ss(19.6, 21.0, T);
+  if (sceneFade <= 0.001) return vec3(0.0);
+
+  vec2 dWarp = vec2(fbm(vec3(w * 2.6, T * 0.02)), fbm(vec3(w * 2.6 + 5.4, -T * 0.02))) - 0.5;
+  float voidN1 = fbm(vec3(w * 2.2 + dWarp * 0.45, 0.8));
+  float voidN2 = fbm(vec3(w * 5.0 - dWarp * 0.35, 1.7));
+  vec3 voidMist = mix(vec3(0.003, 0.020, 0.032), vec3(0.014, 0.095, 0.105), voidN1) * (0.55 + voidN2 * 0.80);
+
+  float bloom = ss(22.2, 27.6, T);
+
+  vec2 warp1 = vec2(fbm(vec3(w * 4.2, 2.1)), fbm(vec3(w * 4.2 + 4.7, 5.3))) - 0.5;
+  vec2 warp2 = vec2(fbm(vec3(w * 10.0 + warp1 * 1.4, 1.4)), fbm(vec3(w * 10.0 + 8.1, 3.9))) - 0.5;
+  vec2 p = w + warp1 * 0.085 + warp2 * 0.034;
+
+  float rootZone = ss(-0.08, -0.34, p.y);
+  float rootSpread = rootZone * 0.28;
+  float limbSpread = ss(-0.02, 0.14, p.y) * 0.18;
+  float trunkHalfW = 0.016 + 0.13 * pow(abs(p.y + 0.05), 1.45) + rootSpread + limbSpread;
+  float trunkDist = abs(p.x) - trunkHalfW;
+
+  float rootAng = atan(p.y + 0.06, p.x);
+  float rootTendrils = ss(0.18, 0.85, sin(rootAng * 14.0 + length(p - vec2(0.0, -0.06)) * 22.0 + warp2.x * 7.0));
+  float rootCarve = mix(1.0, rootTendrils, ss(-0.12, -0.30, p.y));
+
+  float barkGrain = 0.55 + 0.45 * sin(p.x * 150.0 + p.y * 16.0 + warp1.x * 12.0);
+  float trunkBody = ss(0.024, -0.018, trunkDist) * ss(-0.37, -0.20, p.y) * ss(0.18, 0.00, p.y) * rootCarve;
+  float trunkAura = exp(-max(trunkDist, 0.0) * 18.0) * ss(-0.37, -0.16, p.y) * ss(0.16, -0.02, p.y) * mix(1.0, rootTendrils, 0.65);
+
+  vec3 emeraldTrunk = mix(vec3(0.04, 0.62, 0.30), vec3(0.55, 1.0, 0.62), barkGrain * ss(0.042, 0.0, abs(p.x)))
+                    * (trunkBody * 1.15 + trunkAura * 0.62);
+
+  vec2 canP = (p - vec2(0.0, 0.12)) * vec2(0.84, 1.42);
+  float n1 = fbm(vec3(canP * 5.0, 1.2));
+  float n2 = fbm(vec3(canP * 12.0 + 2.3, 4.6));
+  float n3 = fbm(vec3(canP * 26.0 + 5.1, 7.8));
+
+  float edgeBreak = (n2 - 0.5) * 0.15 + (n3 - 0.5) * 0.07;
+  float crownMask = ss(0.45, 0.05, length(canP) + (n1 - 0.5) * 0.22 + edgeBreak);
+  float heartGlow = ss(0.28, 0.02, length(canP - vec2(0.0, -0.02)));
+
+  vec3 turquoiseCore = vec3(0.22, 0.92, 0.85) * heartGlow * (0.58 + n2 * 0.62);
+  vec3 royalBlueCrown = vec3(0.08, 0.42, 0.95) * crownMask * (0.52 + n1 * 0.65);
+  vec3 violetCrown = vec3(0.60, 0.24, 0.96) * ss(0.44, 0.07, length(canP - vec2(0.02, 0.02)) + edgeBreak) * ss(0.35, 0.78, n2);
+  vec3 stardust = vec3(0.92, 0.85, 1.0) * ss(0.76, 0.91, n3) * crownMask * 1.5;
+
+  float boughAng = atan(canP.y + 0.15, canP.x);
+  float bough1 = ss(0.046, 0.0, abs(sin(boughAng * 8.5 + length(canP) * 14.0 + warp2.x * 5.5)));
+  float bough2 = ss(0.035, 0.0, abs(cos(boughAng * 15.0 - length(canP) * 20.0 + warp1.y * 6.0))) * 0.75;
+  float darkBoughs = max(bough1, bough2) * crownMask * ss(0.025, 0.18, length(canP));
+
+  vec3 canopyCol = (turquoiseCore + royalBlueCrown + violetCrown * 0.96 + stardust) * (1.0 - darkBoughs * 0.76);
+
+  vec3 res = voidMist + (emeraldTrunk + canopyCol) * bloom * 0.96;
+
+  // Semi-translucent dark TVA clouds (30%-70% density) drifting around the lower roots below "GOODBYE." & flanking sides
+  float cloudNoise = fbm(vec3(w * 3.4 + warp1 * 0.65 + vec2(T * 0.02, 0.0), 3.3)) * 0.65
+                   + fbm(vec3(w * 7.8 - warp2 * 0.45, 6.1)) * 0.35;
+  float lowerCloudZone = ss(-0.07, -0.38, w.y + (cloudNoise - 0.5) * 0.18);
+  float sideCloudZone = ss(0.11, 0.35, abs(w.x) + (cloudNoise - 0.5) * 0.16) * ss(0.36, -0.18, w.y);
+  float cloudBand = max(lowerCloudZone, sideCloudZone * 0.88) * ss(0.28, 0.76, cloudNoise);
+  float tvaCloudOpacity = mix(0.30, 0.70, cloudNoise) * cloudBand * ss(22.4, 25.6, T);
+
+  res = mix(res, vec3(0.002, 0.005, 0.010), tvaCloudOpacity);
+  return res * sceneFade;
+}
+
+void main() {
+  vec2 uv = (gl_FragCoord.xy - 0.5 * R) / R.y;
+  float c = cos(Roll), s = sin(Roll);
+  vec2 w = mat2(c, s, -s, c) * uv / Z + C;
+  vec3 col = vec3(0.003, 0.005, 0.011);
+
+  if (On > 0.5) {
+    if (T < 13.8) {
+      float scene3Blend = ss(13.0, 13.75, T);
+      vec3 baseEye = mix(doomEye(w), vec3(0.003, 0.005, 0.011), 1.0 - ss(5.5, 6.8, T));
+      baseEye += arcReactorShader(w, T, Bass);
+      col = mix(baseEye, clash(w), scene3Blend);
+
+      float k = clamp((T - 9.0) / 2.6, 0.0, 1.0);
+      vec2 dc = vec2(0.011 * sin(k * 3.0), -0.040 - 0.26 * k * k);
+      if (T > 8.7 && scene3Blend < 0.999) {
+        float rad = mix(0.006, 0.023, ss(8.7, 9.8, T));
+        vec2 d = w - dc;
+        float yNorm = clamp(d.y / max(rad, 0.0001), -1.0, 1.35);
+        d.x *= 1.0 + max(0.0, yNorm) * 0.82 * (1.0 - ss(11.7, 12.9, T));
+        float l = length(d) / rad;
+
+        if (l < 1.0) {
+          float m = ss(11.6, 13.65, T);
+          vec2 lensUV = (d / rad) * (0.45 + 0.55 * l * l);
+          vec3 refractedMask = doomEye(dc - lensUV * rad * 1.45) * 1.28;
+          vec3 inner = mix(refractedMask, clash(d / rad * 0.85), m);
+
+          float darkEdge = ss(0.76, 0.98, l) * 0.65;
+          float causticBottom = ss(0.45, 0.0, length(d / rad - vec2(0.05, -0.45))) * 0.55;
+          float specGlint = ss(0.22, 0.03, length(d / rad - vec2(-0.30, 0.34)));
+
+          inner = inner * (1.0 - darkEdge * (1.0 - m))
+                + (vec3(0.52, 0.86, 1.0) * causticBottom + vec3(0.95, 0.99, 1.0) * specGlint * 1.25) * (1.0 - m);
+          col = mix(inner, col, scene3Blend);
+        }
+      }
+    } else if (T < 20.7) {
+      col = clash(w) * (1.0 - ss(19.4, 20.7, T));
+      col += lokiYggdrasil(w);
+    } else {
+      col += lokiYggdrasil(w);
+    }
+  }
+
+  if (Sp > 0.5) {
+    for (float i = 0.0; i < 2.0; i++) {
+      vec2 g = uv * (8.5 + i * 6.5) + vec2(i * 3.7, -T * (0.14 + i * 0.11));
+      vec2 id = floor(g);
+      float r = hash(vec3(id, i));
+      if (r > 0.82) {
+        vec3 sparkCol = (On > 0.5 && T >= 20.7)
+          ? mix(vec3(0.30, 0.95, 0.62), vec3(0.58, 0.42, 1.0), fract(r * 7.0))
+          : vec3(0.65, 0.85, 1.0);
+        col += sparkCol * ss(0.055, 0.0, length(fract(g) - 0.5 - (r - 0.91) * 4.0)) * (0.45 + 0.45 * sin(T * 3.2 + r * 90.0));
+      }
+    }
+  }
+
+  col *= 1.0 - dot(uv, uv) * 0.42;
+  o = vec4(pow(col / (1.0 + col * 0.22), vec3(0.93)), 1.0);
+}
+</script>
+
+<script>
+const $ = id => document.getElementById(id), rig = $('rig'), gc = $('gl'), fc = $('fx');
+const gl = gc.getContext('webgl2'), x = fc.getContext('2d');
+let W, H, audio, an, bins, on = false, sparks = 1, start = 0, t = 0, words = [];
+
+const sh = (k, s) => {
+  const o = gl.createShader(k);
+  gl.shaderSource(o, s);
+  gl.compileShader(o);
+  return o;
+};
+const pr = gl.createProgram();
+gl.attachShader(pr, sh(35633, '#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}'));
+gl.attachShader(pr, sh(35632, $('fs').textContent));
+gl.linkProgram(pr);
+gl.useProgram(pr);
+
+const U = {};
+for (const k of ['R', 'T', 'On', 'Sp', 'Z', 'Roll', 'C', 'Bass']) U[k] = gl.getUniformLocation(pr, k);
+
+function size() {
+  W = Math.min(innerWidth, innerHeight * 9 / 16);
+  H = innerHeight;
+  $('st').style.width = W + 'px';
+  const d = Math.min(devicePixelRatio || 1, 1.5);
+  gc.width = fc.width = W * d;
+  gc.height = fc.height = H * d;
+  x.setTransform(d, 0, 0, d, 0, 0);
+  gl.viewport(0, 0, gc.width, gc.height);
+}
+size();
+onresize = size;
+
+const cl = v => Math.max(0, Math.min(1, v));
+const ss = (a, b, v) => { v = cl((v - a) / (b - a)); return v * v * (3 - 2 * v); };
+const mix = (a, b, k) => a + (b - a) * k;
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+function camera(t, bass) {
+  let z, cx = 0, cy = 0, roll = 0, tiltX = 0, tiltY = 0;
+
+  if (t < 13.8) {
+    const z1 = mix(Math.log(36), Math.log(9.8), ss(0.28, 1.05, t));
+    const beatPunch = Math.pow(Math.max(0, Math.sin(t * 7.2)), 6) * 0.06 * (1 - ss(5.2, 6.2, t));
+    z = Math.exp(mix(z1, Math.log(1.62), ss(5.45, 6.80, t))) * (1 + beatPunch + bass * 0.025);
+
+    const introAngle = 1 - ss(0.25, 1.15, t);
+    const s1Active = ss(0.65, 1.25, t) * (1 - ss(5.1, 6.0, t));
+    const bankLeft = ss(0.75, 2.15, t) * (1 - ss(2.6, 3.6, t));
+    const bankRight = ss(2.75, 4.05, t) * (1 - ss(4.9, 5.7, t));
+
+    cx = (-0.0085 * bankLeft + 0.0085 * bankRight) * s1Active;
+    cy = (0.0075 * bankLeft - 0.0075 * bankRight) * s1Active;
+    roll = (-0.14 * introAngle) + (-0.09 * bankLeft + 0.10 * bankRight) * s1Active;
+    tiltY = (-24 * introAngle) + (21 * bankLeft - 21 * bankRight) * s1Active;
+    tiltX = (12 * introAngle) + (8.5 * bankLeft - 7.5 * bankRight) * s1Active;
+
+    const s2Active = ss(6.8, 7.6, t);
+    const breathZ = 1 + 0.14 * ss(7.0, 9.6, t) + Math.sin(t * 2.4) * 0.025 * s2Active;
+    const k = cl((t - 9.0) / 2.6);
+    const f = ss(8.8, 10.2, t);
+    cx += (0.011 * Math.sin(k * 3) * f) + Math.sin(t * 9.5) * 0.0012 * s2Active;
+    cy += (-0.040 - 0.26 * k * k) * f + Math.cos(t * 8.2) * 0.0012 * s2Active;
+    z = Math.exp(mix(Math.log(z * breathZ * mix(1, 1.95, f)), Math.log(45), ss(11.6, 13.78, t)));
+  } else if (t < 20.7) {
+    const pushIn = ss(13.8, 17.15, t);
+    const toTimelines = ss(18.5, 20.7, t);
+    z = mix(0.76 + pushIn * 0.38, 3.40, toTimelines);
+
+    const orbitFade = 1 - toTimelines;
+    cx = Math.sin((t - 13.8) * 1.15) * 0.024 * orbitFade;
+    cy = Math.cos((t - 13.8) * 0.95) * 0.017 * orbitFade;
+    roll = mix(Math.sin((t - 13.8) * 0.85) * 0.14, -Math.PI * 0.5, toTimelines);
+    tiltX = (-6 + pushIn * 12) * orbitFade;
+    tiltY = (-14 + pushIn * 28) * orbitFade;
+  } else {
+    const zoomOut = ss(20.7, 27.6, t);
+    const turnUp = ss(20.7, 24.4, t);
+    z = mix(3.40, 0.86, zoomOut);
+    cy = mix(0.0, 0.01, zoomOut);
+    cx = Math.sin(t * 0.5) * 0.012 * zoomOut;
+    roll = mix(-Math.PI * 0.5, 0.0, turnUp);
+  }
+
+  if (t > 0.3 && t < 5.2) {
+    const hb = Math.pow(Math.max(0, Math.sin(t * 7.2)), 8);
+    cx += Math.sin(t * 85) * hb * 0.0014;
+    cy += Math.cos(t * 73) * hb * 0.0012;
+  }
+  if (t > 17.15 && t < 18.7) {
+    const a = (18.7 - t) * 0.013;
+    cx += a * Math.sin(t * 92);
+    cy += a * Math.cos(t * 79);
+  }
+
+  return { z, cx, cy, roll, tiltX, tiltY };
+}
+
+function view(c) {
+  x.translate(W / 2, H / 2);
+  x.rotate(c.roll);
+  x.scale(c.z * H, -c.z * H);
+  x.translate(-c.cx, -c.cy);
+}
+
+const LYRIC_DATA = [
+  { w: "Why",      s: 0, i: 0, t: 0.25 },
+  { w: "does",     s: 0, i: 1, t: 1.00 },
+  { w: "my",       s: 0, i: 2, t: 1.65 },
+  { w: "heart",    s: 0, i: 3, t: 2.30 },
+  { w: "go",       s: 0, i: 4, t: 3.35 },
+  { w: "on",       s: 0, i: 5, t: 4.05 },
+  { w: "beating?", s: 0, i: 6, t: 4.75 },
+
+  { w: "And",   s: 1, i: 0, t: 6.85,  sx: -0.13, sy:  0.16 },
+  { w: "why",   s: 1, i: 1, t: 7.45,  sx:  0.13, sy:  0.14 },
+  { w: "do",    s: 1, i: 2, t: 8.20,  sx: -0.13, sy: -0.14 },
+  { w: "these", s: 1, i: 3, t: 8.85,  sx:  0.12, sy: -0.14 },
+  { w: "eyes",  s: 1, i: 4, t: 9.50,  sx:  0.11, sy:  0.10, hero: true },
+  { w: "of",    s: 1, i: 5, t: 10.45, sx: -0.11, sy: -0.12 },
+  { w: "mine",  s: 1, i: 6, t: 11.05, sx:  0.11, sy: -0.14 },
+  { w: "cry?",  s: 1, i: 7, t: 11.75, sx:  0.00, sy: -0.18, hero: true },
+
+  { w: "Don't",  s: 2, i: 0, t: 13.85, sx: -0.13, sy:  0.22 },
+  { w: "they",   s: 2, i: 1, t: 14.55, sx:  0.02, sy:  0.26 },
+  { w: "know",   s: 2, i: 2, t: 15.15, sx:  0.14, sy:  0.21 },
+  { w: "it's",   s: 2, i: 3, t: 16.05, sx: -0.12, sy: -0.21 },
+  { w: "the",    s: 2, i: 4, t: 16.55, sx:  0.00, sy: -0.24 },
+  { w: "end",    s: 2, i: 5, t: 17.10, sx:  0.12, sy: -0.21, hero: true },
+  { w: "of",     s: 2, i: 6, t: 17.85, sx: -0.10, sy:  0.15 },
+  { w: "the",    s: 2, i: 7, t: 18.55, sx:  0.10, sy:  0.15 },
+  { w: "world?", s: 2, i: 8, t: 19.25, sx:  0.00, sy: -0.20, hero: true },
+
+  { w: "It",       s: 3, i: 0, t: 20.75, sx: -0.11, sy:  0.14 },
+  { w: "ended",    s: 3, i: 1, t: 21.35, sx:  0.08, sy:  0.12 },
+  { w: "when",     s: 3, i: 2, t: 22.15, sx: -0.11, sy: -0.11 },
+  { w: "you",      s: 3, i: 3, t: 22.85, sx:  0.11, sy: -0.10 },
+  { w: "said,",    s: 3, i: 4, t: 23.55, sx: -0.10, sy: -0.18 },
+  { w: "Goodbye.", s: 3, i: 5, t: 24.45, sx:  0.00, sy: -0.32, hero: true }
+];
+
+const BOUND = [0, 6.8, 13.8, 20.7, 28.7];
+
+function initWords() {
+  words = LYRIC_DATA.map(w => {
+    const copy = { ...w };
+    if (copy.s > 0) {
+      const sc = camera(copy.t, 0);
+      const cosR = Math.cos(sc.roll), sinR = Math.sin(sc.roll);
+      const dx = copy.sx / sc.z;
+      const dy = copy.sy / sc.z;
+      copy.px = sc.cx + (dx * cosR - dy * sinR);
+      copy.py = sc.cy + (dx * sinR + dy * cosR);
+    }
+    return copy;
+  });
+}
+
+function drawCinematicWord(str, size, sceneIdx, isHero) {
+  x.scale(1, -1);
+  const pxSize = size * 100;
+  x.font = isHero
+    ? `700 ${pxSize}px "Cinzel", Georgia, serif`
+    : `italic 600 ${pxSize}px "Cormorant Garamond", Georgia, serif`;
+  x.textAlign = 'center';
+  x.textBaseline = 'middle';
+  x.scale(0.01, 0.01);
+
+  const label = isHero ? str.toUpperCase().split('').join(' ') : str;
+  const glowCols = ['#38bdf8', '#7dd3fc', '#fb923c', '#34d399'];
+  const fillCols = ['#f8fafc', '#e0f2fe', '#fef3c7', '#ecfdf5'];
+
+  x.shadowColor = glowCols[sceneIdx];
+  x.shadowBlur = isHero ? 22 : 14;
+  x.fillStyle = isHero ? '#ffffff' : fillCols[sceneIdx];
+  x.fillText(label, 0, 0);
+
+  x.shadowColor = 'rgba(0, 0, 0, 0.92)';
+  x.shadowBlur = 8;
+  x.fillText(label, 0, 0);
+}
+
+function lyrics(t, c) {
+  for (let idx = 0; idx < words.length; idx++) {
+    const w = words[idx];
+    if (t < w.t) continue;
+
+    if (w.s === 0) {
+      if (t > 6.8) continue;
+      const topWords = words.filter(q => q.s === 0 && q.i <= 3);
+      const botWords = words.filter(q => q.s === 0 && q.i > 3);
+      const isTop = w.i <= 3;
+      const group = isTop ? topWords : botWords;
+      const localIdx = isTop ? w.i : w.i - 4;
+      const fullStr = group.map(q => q.w.toUpperCase()).join(' ');
+      const prefixLen = group.slice(0, localIdx).map(q => q.w + ' ').join('').length;
+      const step = 0.115;
+      const shown = Math.ceil(cl((t - w.t) / 0.42) * w.w.length);
+
+      for (let k = 0; k < shown; k++) {
+        const charIndex = prefixLen + k;
+        const an = isTop
+          ? Math.PI * 0.5 + ((fullStr.length - 1) * step) * 0.5 - charIndex * step
+          : -Math.PI * 0.5 - ((fullStr.length - 1) * step) * 0.5 + charIndex * step;
+
+        x.save();
+        view(c);
+        x.scale(0.082, 0.082);
+        x.rotate(isTop ? an - Math.PI * 0.5 : an + Math.PI * 0.5);
+        x.translate(0, isTop ? 0.305 : -0.305);
+        x.globalAlpha = 1 - ss(5.8, 6.7, t);
+
+        x.scale(1, -1);
+        x.font = `800 3.2px "Cinzel", serif`;
+        x.textAlign = 'center';
+        x.textBaseline = 'middle';
+        x.scale(0.01, 0.01);
+        x.shadowColor = 'rgba(125, 211, 252, 0.85)';
+        x.shadowBlur = 6;
+        x.fillStyle = '#07101e';
+        x.fillText(fullStr[charIndex], 0, 0);
+        x.restore();
+      }
+      continue;
+    }
+
+    const end = (w.s === 3 && w.i === 5) ? 28.7 : BOUND[w.s + 1];
+    const hit = (w.s === 2 && w.t < 17.15 && t >= 17.15);
+    const nextW = words[idx + 1];
+    const nextSameScene = nextW && nextW.s === w.s;
+    const holdUntil = nextSameScene ? Math.max(w.t + 1.35, nextW.t + 0.15) : end;
+
+    if ((t > end && !hit) || (nextSameScene && t >= holdUntil && !hit)) continue;
+
+    if (hit) {
+      const rawD = t - 17.15;
+      const d = rawD * 0.45;
+      if (rawD > 2.4) continue;
+      [...w.w].forEach((ch, k) => {
+        seed = (w.i * 97 + k * 31 + 11) * 13;
+        rnd();
+        const ox = (k - (w.w.length - 1) / 2) * 0.024 / Math.max(0.9, c.z * 0.75);
+        const vx = (w.px + ox) * 1.45 + (rnd() - 0.5) * 0.25;
+        const vy = w.py * 0.75 + rnd() * 0.22;
+        x.save();
+        view(c);
+        x.translate(w.px + ox + vx * d, w.py + vy * d - 0.34 * d * d);
+        x.rotate((rnd() - 0.5) * 9 * d);
+        x.globalAlpha = cl(1.4 - rawD * 0.65);
+        drawCinematicWord(ch, 0.042 / Math.max(0.9, c.z * 0.72), 2, true);
+        x.restore();
+      });
+      continue;
+    }
+
+    const pop = ss(w.t, w.t + 0.20, t);
+    const fadeOut = (w.s === 3 && w.i === 5)
+      ? 1.0
+      : cl((holdUntil - t) * 4.5);
+
+    const baseSz = w.hero ? 0.044 : 0.036;
+    const worldSize = baseSz / Math.max(0.92, c.z * 0.72);
+
+    x.save();
+    view(c);
+    x.translate(w.px, w.py);
+    if (w.s === 3) x.rotate(c.roll);
+    x.globalAlpha = pop * fadeOut;
+    x.scale(1.18 - 0.18 * pop, 1.18 - 0.18 * pop);
+    drawCinematicWord(w.w, worldSize, w.s, !!w.hero);
+    x.restore();
+  }
+}
+
+const debris = Array.from({ length: 240 }, (_, i) => ({
+  a: rnd() * 6.283,
+  v: 0.06 + rnd() * 0.26,
+  u: rnd() * 0.76 - 0.38,
+  s: i % 2 ? 1 : -1
+}));
+
+const multiverseStrands = Array.from({ length: 165 }, (_, i) => {
+  const isPrimary = i === 81 || i === 84;
+  const raw = (i / 164) * 2 - 1;
+  const radial = isPrimary ? 0.032 : (0.17 + Math.abs(raw) * 0.83);
+  const theta = isPrimary ? (i === 81 ? Math.PI : 0.0) : rnd() * Math.PI * 2;
+  const zDepth = Math.sin(theta) * radial;
+  const xPlane = Math.cos(theta) * radial;
+  const arch = 1 - Math.pow(radial, 1.75) * 0.35;
+  return {
+    radial,
+    theta,
+    zDepth,
+    xPlane,
+    phase: rnd() * 6.283,
+    freq: 4.0 + rnd() * 4.5,
+    wobble: 0.008 + rnd() * 0.016,
+    vMin: (-0.28 - rnd() * 0.09) * arch,
+    vMax: (0.26 + rnd() * 0.10) * arch,
+    curveDir: (rnd() - 0.5) * 0.10,
+    isPrimary
+  };
+}).sort((a, b) => a.zDepth - b.zDepth);
+
+function primaryCurveX(isRight, v, weave) {
+  const s = isRight ? 1 : -1;
+  const flatX = s * 0.032 + Math.sin(v * 5.0 + (isRight ? 0.0 : Math.PI)) * 0.010;
+  const waist = 0.014 + 0.19 * Math.pow(Math.abs(v + 0.04), 1.45) + ss(-0.10, -0.34, v) * 0.24 + ss(0.00, 0.28, v) * 0.24;
+  const twistAng = (isRight ? 0.0 : Math.PI) + v * 3.2 * weave;
+  const treeX = Math.cos(twistAng) * 0.032 * waist + Math.sin(v * 5.0 + (isRight ? 0.0 : Math.PI)) * 0.012;
+  return mix(flatX, treeX, weave);
+}
+
+function world(t, c) {
+  x.save();
+  view(c);
+  x.globalCompositeOperation = 'lighter';
+  x.lineCap = 'round';
+
+  if (t > 17.25 && t < 20.7) {
+    const k = ss(18.0, 20.5, t);
+    const lineFade = ss(18.8, 20.5, t);
+    for (const p of debris) {
+      const d = Math.min((t - 17.15) * 0.52, 1.0);
+      const targetX = primaryCurveX(p.s > 0, p.u, 0);
+      const px = mix(Math.cos(p.a) * p.v * d, targetX, k);
+      const py = mix(Math.sin(p.a) * p.v * d, p.u, k);
+      x.fillStyle = p.s > 0 ? (k > 0.55 ? '#34d399' : '#fb923c') : (k > 0.55 ? '#38bdf8' : '#60a5fa');
+      x.globalAlpha = cl((t - 17.25) * 2.5) * (1 - lineFade);
+      x.fillRect(px, py, 0.0045, 0.0045);
+    }
+
+    if (lineFade > 0.01) {
+      for (const isRight of [false, true]) {
+        x.beginPath();
+        for (let j = 0; j <= 26; j++) {
+          const v = mix(-0.32, 0.31, j / 26);
+          const px = primaryCurveX(isRight, v, 0);
+          if (j === 0) x.moveTo(px, v);
+          else x.lineTo(px, v);
+        }
+        x.strokeStyle = 'rgba(110, 231, 183, 0.90)';
+        x.lineWidth = 0.0030;
+        x.globalAlpha = lineFade;
+        x.stroke();
+      }
+    }
+  }
+
+  if (t >= 20.7) {
+    const live = ss(21.4, 24.4, t);
+    const weave = ss(21.8, 26.8, t);
+    const absorbPrimary = ss(21.8, 25.0, t);
+    const fadeLinesToTree = 1 - ss(24.6, 27.8, t) * 0.48;
+
+    for (let i = 0; i < multiverseStrands.length; i++) {
+      const st = multiverseStrands[i];
+      const alive = cl(live * 1.75 - st.radial * 0.65);
+      const depthShade = 0.55 + 0.45 * (st.zDepth * 0.5 + 0.5);
+
+      const vStart = st.isPrimary ? mix(-0.32, st.vMin, absorbPrimary) : st.vMin;
+      const vEnd = st.isPrimary ? mix(0.31, st.vMax, absorbPrimary) : st.vMax;
+
+      x.beginPath();
+      const steps = 26;
+      for (let s = 0; s <= steps; s++) {
+        const frac = s / steps;
+        const v = mix(vStart, vEnd, frac);
+
+        let px;
+        if (st.isPrimary) {
+          px = primaryCurveX(st.theta === 0.0, v, weave);
+        } else {
+          const rootSprawl = ss(-0.10, -0.35, v) * 0.25 + Math.pow(Math.max(0, -0.14 - v), 1.6) * 0.45;
+          const waist = 0.014 + 0.18 * Math.pow(Math.abs(v + 0.04), 1.45) + rootSprawl + ss(0.00, 0.28, v) * 0.24;
+          const twistAng = st.theta + v * 3.4 * weave;
+          const treeX = Math.cos(twistAng) * st.radial * waist + Math.pow(Math.max(0, v - 0.04), 2) * st.curveDir * weave;
+          const flatX = st.xPlane * 0.95;
+          px = mix(flatX, treeX, weave) + Math.sin(v * st.freq + st.phase) * st.wobble * (0.4 + weave * 0.8);
+        }
+
+        if (s === 0) x.moveTo(px, v);
+        else x.lineTo(px, v);
+      }
+
+      const col = alive < 0.30
+        ? 'rgba(26, 72, 54, 0.45)'
+        : st.isPrimary && absorbPrimary < 0.85
+          ? `rgba(110, 231, 183, ${(0.90 - absorbPrimary * 0.28).toFixed(2)})`
+          : st.radial > 0.62 && weave > 0.35
+            ? 'rgba(168, 85, 247, 0.52)'
+            : st.radial > 0.36 && weave > 0.35
+              ? 'rgba(56, 189, 248, 0.52)'
+              : 'rgba(16, 185, 129, 0.58)';
+
+      const lw = st.isPrimary
+        ? mix(0.0030, 0.0015, absorbPrimary)
+        : 0.0014 * depthShade * (0.65 + 0.45 * alive);
+
+      x.strokeStyle = col;
+      x.lineWidth = lw;
+      x.globalAlpha = (st.isPrimary ? mix(0.92, 0.62, absorbPrimary) : (0.44 + 0.56 * alive) * depthShade) * fadeLinesToTree;
+      x.stroke();
+
+      if (alive > 0.42 && i % 3 === 0) {
+        const v = mix(vStart * 0.88, vEnd * 0.88, (t * 0.38 + st.phase) % 1);
+        let px;
+        if (st.isPrimary) {
+          px = primaryCurveX(st.theta === 0.0, v, weave);
+        } else {
+          const rootSprawl = ss(-0.10, -0.35, v) * 0.25 + Math.pow(Math.max(0, -0.14 - v), 1.6) * 0.45;
+          const waist = 0.014 + 0.18 * Math.pow(Math.abs(v + 0.04), 1.45) + rootSprawl + ss(0.00, 0.28, v) * 0.24;
+          const twistAng = st.theta + v * 3.4 * weave;
+          const treeX = Math.cos(twistAng) * st.radial * waist + Math.pow(Math.max(0, v - 0.04), 2) * st.curveDir * weave;
+          px = mix(st.xPlane * 0.95, treeX, weave) + Math.sin(v * st.freq + st.phase) * st.wobble * (0.4 + weave * 0.8);
+        }
+        x.fillStyle = v > 0.10 ? '#d8b4fe' : v > 0.01 ? '#7dd3fc' : '#a7f3d0';
+        x.globalAlpha = alive * 0.82 * depthShade * fadeLinesToTree;
+        x.fillRect(px - 0.002, v - 0.002, 0.004, 0.004);
+      }
+    }
+  }
+
+  x.restore();
+}
+
+function frame(now) {
+  let bass = 0;
+  if (on) {
+    t = (audio && !audio.paused) ? audio.currentTime : (now - start) / 1000;
+    if (an) {
+      an.getByteFrequencyData(bins);
+      bass = (bins[1] + bins[2] + bins[3]) / 765;
+    }
+    if (audio && t > 27.6) audio.volume = cl(28.7 - t);
+    if (t >= 28.7) {
+      on = false;
+      t = 28.7;
+      if (audio) audio.pause();
+      setTimeout(() => $('card').hidden = false, 1500);
+    }
+  }
+
+  const playing = $('card').hidden;
+  const c = camera(playing ? t : 0, bass);
+
+  rig.style.transform = playing && (Math.abs(c.tiltX) > 0.01 || Math.abs(c.tiltY) > 0.01)
+    ? `rotateX(${c.tiltX.toFixed(2)}deg) rotateY(${c.tiltY.toFixed(2)}deg) scale(1.04)`
+    : 'none';
+
+  x.clearRect(0, 0, W, H);
+  gl.uniform2f(U.R, gc.width, gc.height);
+  gl.uniform1f(U.T, playing ? t : now / 1000);
+  gl.uniform1f(U.On, +playing);
+  gl.uniform1f(U.Sp, sparks);
+  gl.uniform1f(U.Z, c.z);
+  gl.uniform1f(U.Roll, c.roll);
+  gl.uniform2f(U.C, c.cx, c.cy);
+  gl.uniform1f(U.Bass, bass);
+  gl.drawArrays(4, 0, 3);
+
+  if (playing) {
+    world(t, c);
+    lyrics(t, c);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+$('file').onchange = e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  audio = new Audio(URL.createObjectURL(f));
+  $('fn').textContent = '🎵 ' + (f.name.length > 20 ? f.name.slice(0, 17) + '...' : f.name);
+  $('ftag').textContent = 'LOADED';
+  $('ftag').classList.add('on');
+};
+
+$('sp').onclick = () => {
+  sparks ^= 1;
+  $('sptag').textContent = sparks ? 'ON' : 'OFF';
+  $('sptag').classList.toggle('on', !!sparks);
+};
+
+$('next').onclick = () => {
+  $('s1').hidden = true;
+  $('s2').hidden = false;
+};
+
+$('go').onclick = async () => {
+  await document.fonts.ready;
+  initWords();
+  if (audio) {
+    try {
+      const A = window.AudioContext || window.webkitAudioContext;
+      const ctx = new A();
+      const src = ctx.createMediaElementSource(audio);
+      an = ctx.createAnalyser();
+      an.fftSize = 256;
+      bins = new Uint8Array(128);
+      src.connect(an);
+      an.connect(ctx.destination);
+      await ctx.resume();
+      audio.currentTime = 0;
+      await audio.play();
+    } catch (e) {
+      audio.currentTime = 0;
+      audio.play().catch(() => {});
+    }
+  }
+  start = performance.now();
+  t = 0;
+  $('card').hidden = true;
+  on = true;
+};
+</script>
+</body>
+</html>
