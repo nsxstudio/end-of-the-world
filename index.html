@@ -186,6 +186,16 @@ float fbm(vec3 p) {
   return v;
 }
 
+float fbm3(vec3 p) {
+  float v = 0.0, a = 0.54;
+  for (int i = 0; i < 3; i++) {
+    v += a * noise(p);
+    p = p * 2.06 + 6.71;
+    a *= 0.5;
+  }
+  return v;
+}
+
 float ss(float a, float b, float x) {
   float t = clamp((x - a) / (b - a), 0.0, 1.0);
   return t * t * (3.0 - 2.0 * t);
@@ -213,11 +223,11 @@ vec3 arcReactorShader(vec2 w, float t, float bass) {
 
   float powerOn = ss(0.22, 1.05, t);
   float arcSweep = ss(0.18, 0.95, t) * (1.0 - ss(0.85, 1.55, t));
-  float beat = pow(max(0.0, sin(t * 7.2)), 6.0) * 0.18 + bass * 0.10;
+  float beat = pow(max(0.0, sin(t * 7.2)), 6.0) * 0.24 + bass * 0.14;
   float flash = exp(-max(t - 0.32, 0.0) * 4.5) * step(0.25, t);
 
   float rays = pow(abs(cos(a * 12.0 + t * 0.6)), 6.0) * 0.45 + 0.55;
-  col += vec3(0.10, 0.62, 1.0) * exp(-max(r - 0.25, 0.0) * 6.5) * (0.45 * powerOn + beat * 0.9 + flash * 1.8) * rays;
+  col += vec3(0.10, 0.62, 1.0) * exp(-max(r - 0.25, 0.0) * 6.5) * (0.45 * powerOn + beat * 1.1 + flash * 1.8) * rays;
 
   if (arcSweep > 0.01) {
     float sparkArc = exp(-abs(r - 0.236 + (noise(vec3(a * 18.0, t * 24.0, 1.0)) - 0.5) * 0.03) * 90.0);
@@ -226,7 +236,7 @@ vec3 arcReactorShader(vec2 w, float t, float bass) {
   }
 
   float shockR = fract(t * 0.65) * 0.65;
-  float shockRing = exp(-abs(r - shockR) * 32.0) * (1.0 - shockR / 0.65) * (0.28 + beat * 0.6) * powerOn;
+  float shockRing = exp(-abs(r - shockR) * 32.0) * (1.0 - shockR / 0.65) * (0.28 + beat * 0.75) * powerOn;
   col += vec3(0.35, 0.88, 1.0) * shockRing;
 
   float rimLit = mix(0.14, 1.0, powerOn);
@@ -247,7 +257,7 @@ vec3 arcReactorShader(vec2 w, float t, float bass) {
   float copperSpec = 0.60 + 0.40 * cos(a + 0.8);
   vec3 copper = vec3(0.88, 0.44, 0.14) * wireStripes * copperSpec * mix(0.18, 1.0, powerOn);
 
-  vec3 plasma = vec3(0.28, 0.86, 1.0) * (1.2 * powerOn + beat * 1.5 + flash * 1.5);
+  vec3 plasma = vec3(0.28, 0.86, 1.0) * (1.2 * powerOn + beat * 1.8 + flash * 1.5);
   col += plasma * plasmaRing * (1.0 - isCopper * 0.88);
   col = mix(col, copper, isCopper);
 
@@ -266,15 +276,15 @@ vec3 arcReactorShader(vec2 w, float t, float bass) {
 
   float coreRim = ss(0.006, 0.001, abs(r - 0.082));
   col += vec3(0.45, 0.92, 1.0) * coreRim * 1.15 * mix(0.25, 1.0, powerOn);
-  col += vec3(0.24, 0.82, 1.0) * exp(-r * (15.0 - beat * 14.0)) * 0.65 * powerOn;
+  col += vec3(0.24, 0.82, 1.0) * exp(-r * (15.0 - beat * 16.0)) * 0.75 * powerOn;
 
   float heartFade = 1.0 - ss(3.1, 4.5, t);
   if (heartFade > 0.01 && r < 0.12) {
-    vec2 hp = p * (13.2 - beat * 2.2);
+    vec2 hp = p * (13.2 - beat * 2.8);
     float dH = sdHeartCentered(hp);
 
     float glassBody = ss(0.015, -0.04, dH);
-    float caustic = fbm(vec3(hp * 6.0, t * 1.4));
+    float caustic = fbm3(vec3(hp * 6.0, t * 1.4));
     vec3 glassFill = vec3(0.58, 0.08, 0.20) * glassBody * (0.22 + caustic * 0.30);
 
     float glassRim = exp(-abs(dH) * 28.0);
@@ -285,7 +295,7 @@ vec3 arcReactorShader(vec2 w, float t, float bass) {
     float waveRing = exp(-abs(dH - pulseWave * 0.42) * 36.0) * (1.0 - pulseWave) * 0.72 * powerOn;
 
     vec3 heartGlass = glassFill * mix(0.35, 1.0, powerOn)
-                    + vec3(1.0, 0.26, 0.42) * (glassRim * (0.45 + powerOn + beat * 2.5) + waveRing)
+                    + vec3(1.0, 0.26, 0.42) * (glassRim * (0.45 + powerOn + beat * 2.8) + waveRing)
                     + vec3(1.0, 0.84, 0.90) * (innerRim + specArc * 1.3) * powerOn;
 
     col += heartGlass * heartFade;
@@ -294,10 +304,11 @@ vec3 arcReactorShader(vec2 w, float t, float bass) {
   return col * fade;
 }
 
-void planet(inout vec3 col, vec2 p, vec2 c, float r, float seed, vec3 rim, float br) {
+void planet(inout vec3 col, vec2 p, vec2 c, float r, float seed, vec3 rim, float br, float preStress) {
   vec2 q = (p - c) / r;
   float d = length(q);
-  col += rim * exp(-abs(d - 1.0) * 14.0) * 0.42 * (1.0 - br * 0.85);
+  float atmo = exp(-abs(d - 1.0) * 13.0) * (0.55 + preStress * 0.35) * (1.0 - br * 0.88);
+  col += rim * atmo + vec3(1.0, 0.85, 0.65) * exp(-abs(d - 1.0) * 34.0) * 0.32 * (1.0 - br);
   if (d > 1.0) return;
 
   vec3 N = vec3(q, sqrt(max(0.0, 1.0 - d * d)));
@@ -305,53 +316,69 @@ void planet(inout vec3 col, vec2 p, vec2 c, float r, float seed, vec3 rim, float
   float a = T * 0.28 + seed;
   S.xz = rot(a) * S.xz;
 
-  float cr = fbm(S * 5.2 + seed);
-  if (br > 0.01 && cr < br * 0.88) return;
+  float cr = fbm(S * 5.4 + seed);
+  if (br > 0.01 && cr < br * 0.90) return;
 
-  float land = ss(0.47, 0.54, fbm(S * 2.5 + seed));
+  float land = ss(0.46, 0.54, fbm3(S * 2.6 + seed));
+  float clouds = ss(0.52, 0.76, fbm3(S * 4.2 - vec3(T * 0.08, 0.0, seed))) * 0.34;
   float lit = max(dot(N, normalize(vec3(-0.62, 0.48, 0.62))), 0.0);
 
-  vec3 ocean = vec3(0.008, 0.018, 0.048);
-  vec3 ground = mix(vec3(0.04, 0.07, 0.08), vec3(0.09, 0.04, 0.03), step(2.0, seed));
-  vec3 base = mix(ocean, ground, land) * (0.32 + lit * 1.95);
+  vec3 ocean = vec3(0.006, 0.016, 0.046);
+  vec3 ground = mix(vec3(0.035, 0.068, 0.082), vec3(0.095, 0.038, 0.026), step(2.0, seed));
+  vec3 base = mix(ocean, ground, land) * (0.28 + lit * 2.05);
+  base += mix(vec3(0.45, 0.72, 0.95), vec3(0.95, 0.58, 0.38), step(2.0, seed)) * clouds * (0.18 + lit * 0.85);
 
-  float cities = ss(0.66, 0.82, noise(S * 38.0)) * land * (1.0 - lit);
-  base += mix(vec3(1.0, 0.75, 0.28), vec3(1.0, 0.42, 0.14), step(2.0, seed)) * cities * 1.65;
-  base += rim * pow(1.0 - N.z, 3.0) * 1.35;
+  float cities = ss(0.65, 0.82, noise(S * 40.0)) * land * (1.0 - lit * 0.85);
+  base += mix(vec3(1.0, 0.78, 0.30), vec3(1.0, 0.44, 0.14), step(2.0, seed)) * cities * 1.85;
 
-  float vein = ss(0.045, 0.0, abs(cr - br * 0.88 - 0.03)) * ss(0.0, 0.25, br);
-  base += vec3(3.2, 0.9, 0.15) * vein;
+  float fresnel = pow(1.0 - N.z, 2.8);
+  base += rim * fresnel * 1.55;
+
+  // Crust fractures and glowing magma veins trigger strictly on impact (br > 0)
+  if (br > 0.001) {
+    float crackEdge = abs(cr - br * 0.88 - 0.03);
+    float magmaCore = ss(0.024, 0.0, crackEdge) * ss(0.0, 0.18, br);
+    float magmaHalo = exp(-crackEdge * 42.0) * ss(0.0, 0.24, br);
+    base += vec3(3.8, 2.4, 0.95) * magmaCore + vec3(2.4, 0.48, 0.08) * magmaHalo;
+  }
 
   col = base;
 }
 
 vec3 clash(vec2 p) {
-  vec3 col = vec3(0.004, 0.006, 0.014);
+  vec3 col = vec3(0.002, 0.004, 0.010);
   float hitT = 17.15;
   float u = clamp((T - 13.8) / (hitT - 13.8), 0.0, 1.0);
   float app = mix(u, u * u, 0.25);
+  float preStress = ss(0.84, 1.0, app);
 
   float rawPost = max(T - hitT, 0.0);
   float slowPost = rawPost * 0.54 + max(0.0, rawPost - 1.4) * 0.65;
-  float br = clamp(slowPost / 1.80, 0.0, 1.0);
+  float br = clamp(slowPost / 1.75, 0.0, 1.0);
 
   if (br < 1.0) {
     vec2 c2 = mix(vec2(0.32, 0.16), vec2(0.082, 0.024), app);
     vec2 c1 = mix(vec2(-0.29, -0.14), vec2(-0.092, -0.028), app);
-    planet(col, p, c2, 0.175 * (1.0 - br * 0.35), 4.0, vec3(1.0, 0.30, 0.14), br);
-    planet(col, p, c1, 0.215 * (1.0 - br * 0.35), 1.0, vec3(0.20, 0.68, 1.0), br);
+    planet(col, p, c2, 0.175 * (1.0 - br * 0.35), 4.0, vec3(1.0, 0.30, 0.14), br, preStress);
+    planet(col, p, c1, 0.215 * (1.0 - br * 0.35), 1.0, vec3(0.20, 0.68, 1.0), br, preStress);
   }
 
-  float bridge = ss(0.74, 1.0, app) * (1.0 - ss(0.4, 1.3, rawPost));
+  float bridge = ss(0.88, 1.0, app) * (1.0 - ss(0.35, 1.15, rawPost));
   if (bridge > 0.01) {
-    float arcD = length(p * vec2(1.4, 2.6));
-    col += vec3(1.0, 0.55, 0.22) * exp(-arcD * 14.0) * bridge * 1.1;
+    float arcNoise = (noise(vec3(p.x * 26.0, T * 18.0, 2.0)) - 0.5) * 0.025;
+    float arcD = length((p + vec2(0.0, arcNoise)) * vec2(1.5, 3.2));
+    col += vec3(1.0, 0.86, 0.55) * exp(-arcD * 28.0) * bridge * 1.45;
+    col += vec3(1.0, 0.42, 0.12) * exp(-arcD * 12.0) * bridge * 0.85;
   }
 
   if (rawPost > 0.0) {
-    float flash = exp(-rawPost * 3.6);
-    float ring = exp(-abs(length(p) - slowPost * 0.56) * 26.0) * exp(-rawPost * 1.35);
-    col += vec3(1.0, 0.62, 0.24) * (flash * 1.15 + ring * 0.95);
+    float rHit = length(p);
+    float coreFlash = exp(-rawPost * 5.2) * exp(-rHit * 6.5);
+    float shockR = slowPost * 0.58;
+    float ring = exp(-abs(rHit - shockR) * 34.0) * exp(-rawPost * 1.45);
+    float innerRing = exp(-abs(rHit - shockR * 0.72) * 42.0) * exp(-rawPost * 1.9);
+    col += vec3(1.0, 0.92, 0.72) * coreFlash * 2.2;
+    col += vec3(1.0, 0.64, 0.26) * ring * 1.25 + vec3(0.38, 0.82, 1.0) * innerRing * 0.65;
   }
   return col;
 }
@@ -402,7 +429,7 @@ vec3 doomEye(vec2 w) {
     iron += vec3(0.75, 0.80, 0.88) * ss(0.0075, 0.002, dRiv) * keyLight;
   }
 
-  vec3 hoodCol = vec3(0.03, 0.09, 0.05) * (0.6 + fbm(vec3(w * 45.0, 4.0)) * 0.8);
+  vec3 hoodCol = vec3(0.03, 0.09, 0.05) * (0.6 + fbm3(vec3(w * 45.0, 4.0)) * 0.8);
   iron = mix(iron, hoodCol, hoodMask * 0.92);
 
   float socketAO = exp(-length((w - vec2(0.0, 0.004)) * vec2(1.05, 2.2)) * 16.0);
@@ -427,15 +454,15 @@ vec3 lokiYggdrasil(vec2 w) {
   float sceneFade = ss(19.6, 21.0, T);
   if (sceneFade <= 0.001) return vec3(0.0);
 
-  vec2 dWarp = vec2(fbm(vec3(w * 2.6, T * 0.02)), fbm(vec3(w * 2.6 + 5.4, -T * 0.02))) - 0.5;
-  float voidN1 = fbm(vec3(w * 2.2 + dWarp * 0.45, 0.8));
-  float voidN2 = fbm(vec3(w * 5.0 - dWarp * 0.35, 1.7));
+  vec2 dWarp = vec2(fbm3(vec3(w * 2.6, T * 0.02)), fbm3(vec3(w * 2.6 + 5.4, -T * 0.02))) - 0.5;
+  float voidN1 = fbm3(vec3(w * 2.2 + dWarp * 0.45, 0.8));
+  float voidN2 = fbm3(vec3(w * 5.0 - dWarp * 0.35, 1.7));
   vec3 voidMist = mix(vec3(0.003, 0.020, 0.032), vec3(0.014, 0.095, 0.105), voidN1) * (0.55 + voidN2 * 0.80);
 
   float bloom = ss(22.2, 27.6, T);
 
-  vec2 warp1 = vec2(fbm(vec3(w * 4.2, 2.1)), fbm(vec3(w * 4.2 + 4.7, 5.3))) - 0.5;
-  vec2 warp2 = vec2(fbm(vec3(w * 10.0 + warp1 * 1.4, 1.4)), fbm(vec3(w * 10.0 + 8.1, 3.9))) - 0.5;
+  vec2 warp1 = vec2(fbm3(vec3(w * 4.2, 2.1)), fbm3(vec3(w * 4.2 + 4.7, 5.3))) - 0.5;
+  vec2 warp2 = vec2(fbm3(vec3(w * 10.0 + warp1 * 1.4, 1.4)), fbm3(vec3(w * 10.0 + 8.1, 3.9))) - 0.5;
   vec2 p = w + warp1 * 0.085 + warp2 * 0.034;
 
   float rootZone = ss(-0.08, -0.34, p.y);
@@ -456,18 +483,18 @@ vec3 lokiYggdrasil(vec2 w) {
                     * (trunkBody * 1.15 + trunkAura * 0.62);
 
   vec2 canP = (p - vec2(0.0, 0.12)) * vec2(0.84, 1.42);
-  float n1 = fbm(vec3(canP * 5.0, 1.2));
-  float n2 = fbm(vec3(canP * 12.0 + 2.3, 4.6));
-  float n3 = fbm(vec3(canP * 26.0 + 5.1, 7.8));
+  float n1 = fbm3(vec3(canP * 5.0, 1.2));
+  float n2 = fbm3(vec3(canP * 12.0 + 2.3, 4.6));
+  float n3 = noise(vec3(canP * 68.0 + 5.1, 7.8));
 
-  float edgeBreak = (n2 - 0.5) * 0.15 + (n3 - 0.5) * 0.07;
+  float edgeBreak = (n2 - 0.5) * 0.15 + (n3 - 0.5) * 0.04;
   float crownMask = ss(0.45, 0.05, length(canP) + (n1 - 0.5) * 0.22 + edgeBreak);
   float heartGlow = ss(0.28, 0.02, length(canP - vec2(0.0, -0.02)));
 
   vec3 turquoiseCore = vec3(0.22, 0.92, 0.85) * heartGlow * (0.58 + n2 * 0.62);
   vec3 royalBlueCrown = vec3(0.08, 0.42, 0.95) * crownMask * (0.52 + n1 * 0.65);
   vec3 violetCrown = vec3(0.60, 0.24, 0.96) * ss(0.44, 0.07, length(canP - vec2(0.02, 0.02)) + edgeBreak) * ss(0.35, 0.78, n2);
-  vec3 stardust = vec3(0.92, 0.85, 1.0) * ss(0.76, 0.91, n3) * crownMask * 1.5;
+  vec3 stardust = vec3(0.95, 0.90, 1.0) * ss(0.85, 0.96, n3) * crownMask * 1.35;
 
   float boughAng = atan(canP.y + 0.15, canP.x);
   float bough1 = ss(0.046, 0.0, abs(sin(boughAng * 8.5 + length(canP) * 14.0 + warp2.x * 5.5)));
@@ -478,9 +505,8 @@ vec3 lokiYggdrasil(vec2 w) {
 
   vec3 res = voidMist + (emeraldTrunk + canopyCol) * bloom * 0.96;
 
-  // Semi-translucent dark TVA clouds (30%-70% density) drifting around the lower roots below "GOODBYE." & flanking sides
-  float cloudNoise = fbm(vec3(w * 3.4 + warp1 * 0.65 + vec2(T * 0.02, 0.0), 3.3)) * 0.65
-                   + fbm(vec3(w * 7.8 - warp2 * 0.45, 6.1)) * 0.35;
+  float cloudNoise = fbm3(vec3(w * 3.4 + warp1 * 0.65 + vec2(T * 0.02, 0.0), 3.3)) * 0.65
+                   + fbm3(vec3(w * 7.8 - warp2 * 0.45, 6.1)) * 0.35;
   float lowerCloudZone = ss(-0.07, -0.38, w.y + (cloudNoise - 0.5) * 0.18);
   float sideCloudZone = ss(0.11, 0.35, abs(w.x) + (cloudNoise - 0.5) * 0.16) * ss(0.36, -0.18, w.y);
   float cloudBand = max(lowerCloudZone, sideCloudZone * 0.88) * ss(0.28, 0.76, cloudNoise);
@@ -578,7 +604,7 @@ function size() {
   W = Math.min(innerWidth, innerHeight * 9 / 16);
   H = innerHeight;
   $('st').style.width = W + 'px';
-  const d = Math.min(devicePixelRatio || 1, 1.5);
+  const d = Math.min(devicePixelRatio || 1, 1.15);
   gc.width = fc.width = W * d;
   gc.height = fc.height = H * d;
   x.setTransform(d, 0, 0, d, 0, 0);
@@ -593,13 +619,12 @@ const mix = (a, b, k) => a + (b - a) * k;
 let seed = 7;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-function camera(t, bass) {
+function camera(t) {
   let z, cx = 0, cy = 0, roll = 0, tiltX = 0, tiltY = 0;
 
   if (t < 13.8) {
     const z1 = mix(Math.log(36), Math.log(9.8), ss(0.28, 1.05, t));
-    const beatPunch = Math.pow(Math.max(0, Math.sin(t * 7.2)), 6) * 0.06 * (1 - ss(5.2, 6.2, t));
-    z = Math.exp(mix(z1, Math.log(1.62), ss(5.45, 6.80, t))) * (1 + beatPunch + bass * 0.025);
+    z = Math.exp(mix(z1, Math.log(1.62), ss(5.45, 6.80, t)));
 
     const introAngle = 1 - ss(0.25, 1.15, t);
     const s1Active = ss(0.65, 1.25, t) * (1 - ss(5.1, 6.0, t));
@@ -613,11 +638,11 @@ function camera(t, bass) {
     tiltX = (12 * introAngle) + (8.5 * bankLeft - 7.5 * bankRight) * s1Active;
 
     const s2Active = ss(6.8, 7.6, t);
-    const breathZ = 1 + 0.14 * ss(7.0, 9.6, t) + Math.sin(t * 2.4) * 0.025 * s2Active;
+    const breathZ = 1 + 0.14 * ss(7.0, 9.6, t);
     const k = cl((t - 9.0) / 2.6);
     const f = ss(8.8, 10.2, t);
-    cx += (0.011 * Math.sin(k * 3) * f) + Math.sin(t * 9.5) * 0.0012 * s2Active;
-    cy += (-0.040 - 0.26 * k * k) * f + Math.cos(t * 8.2) * 0.0012 * s2Active;
+    cx += (0.011 * Math.sin(k * 3) * f) + Math.sin(t * 2.2) * 0.0014 * s2Active;
+    cy += (-0.040 - 0.26 * k * k) * f + Math.cos(t * 1.9) * 0.0014 * s2Active;
     z = Math.exp(mix(Math.log(z * breathZ * mix(1, 1.95, f)), Math.log(45), ss(11.6, 13.78, t)));
   } else if (t < 20.7) {
     const pushIn = ss(13.8, 17.15, t);
@@ -639,15 +664,10 @@ function camera(t, bass) {
     roll = mix(-Math.PI * 0.5, 0.0, turnUp);
   }
 
-  if (t > 0.3 && t < 5.2) {
-    const hb = Math.pow(Math.max(0, Math.sin(t * 7.2)), 8);
-    cx += Math.sin(t * 85) * hb * 0.0014;
-    cy += Math.cos(t * 73) * hb * 0.0012;
-  }
-  if (t > 17.15 && t < 18.7) {
-    const a = (18.7 - t) * 0.013;
-    cx += a * Math.sin(t * 92);
-    cy += a * Math.cos(t * 79);
+  if (t > 17.15 && t < 18.45) {
+    const a = (18.45 - t) * 0.011;
+    cx += a * Math.sin(t * 88);
+    cy += a * Math.cos(t * 76);
   }
 
   return { z, cx, cy, roll, tiltX, tiltY };
@@ -702,7 +722,7 @@ function initWords() {
   words = LYRIC_DATA.map(w => {
     const copy = { ...w };
     if (copy.s > 0) {
-      const sc = camera(copy.t, 0);
+      const sc = camera(copy.t);
       const cosR = Math.cos(sc.roll), sinR = Math.sin(sc.roll);
       const dx = copy.sx / sc.z;
       const dy = copy.sy / sc.z;
@@ -728,12 +748,12 @@ function drawCinematicWord(str, size, sceneIdx, isHero) {
   const fillCols = ['#f8fafc', '#e0f2fe', '#fef3c7', '#ecfdf5'];
 
   x.shadowColor = glowCols[sceneIdx];
-  x.shadowBlur = isHero ? 22 : 14;
+  x.shadowBlur = isHero ? 20 : 12;
   x.fillStyle = isHero ? '#ffffff' : fillCols[sceneIdx];
   x.fillText(label, 0, 0);
 
   x.shadowColor = 'rgba(0, 0, 0, 0.92)';
-  x.shadowBlur = 8;
+  x.shadowBlur = 7;
   x.fillText(label, 0, 0);
 }
 
@@ -829,18 +849,19 @@ function lyrics(t, c) {
   }
 }
 
-const debris = Array.from({ length: 240 }, (_, i) => ({
+const debris = Array.from({ length: 165 }, (_, i) => ({
   a: rnd() * 6.283,
-  v: 0.06 + rnd() * 0.26,
-  u: rnd() * 0.76 - 0.38,
+  v: 0.07 + rnd() * 0.28,
+  u: rnd() * 0.72 - 0.36,
+  spin: (rnd() - 0.5) * 2.2,
   s: i % 2 ? 1 : -1
 }));
 
-const multiverseStrands = Array.from({ length: 165 }, (_, i) => {
-  const isPrimary = i === 81 || i === 84;
-  const raw = (i / 164) * 2 - 1;
+const multiverseStrands = Array.from({ length: 105 }, (_, i) => {
+  const isPrimary = i === 51 || i === 54;
+  const raw = (i / 104) * 2 - 1;
   const radial = isPrimary ? 0.032 : (0.17 + Math.abs(raw) * 0.83);
-  const theta = isPrimary ? (i === 81 ? Math.PI : 0.0) : rnd() * Math.PI * 2;
+  const theta = isPrimary ? (i === 51 ? Math.PI : 0.0) : rnd() * Math.PI * 2;
   const zDepth = Math.sin(theta) * radial;
   const xPlane = Math.cos(theta) * radial;
   const arch = 1 - Math.pow(radial, 1.75) * 0.35;
@@ -874,24 +895,39 @@ function world(t, c) {
   x.globalCompositeOperation = 'lighter';
   x.lineCap = 'round';
 
-  if (t > 17.25 && t < 20.7) {
-    const k = ss(18.0, 20.5, t);
+  if (t > 17.18 && t < 20.7) {
+    const k = ss(18.1, 20.5, t);
     const lineFade = ss(18.8, 20.5, t);
+    const rawD = t - 17.15;
+    const d = Math.min(rawD * 0.56, 1.05);
+    const prevD = Math.max(0, d - 0.055 * (1 - k * 0.65));
+
+    x.lineWidth = mix(0.0034, 0.0022, k);
     for (const p of debris) {
-      const d = Math.min((t - 17.15) * 0.52, 1.0);
       const targetX = primaryCurveX(p.s > 0, p.u, 0);
-      const px = mix(Math.cos(p.a) * p.v * d, targetX, k);
-      const py = mix(Math.sin(p.a) * p.v * d, p.u, k);
-      x.fillStyle = p.s > 0 ? (k > 0.55 ? '#34d399' : '#fb923c') : (k > 0.55 ? '#38bdf8' : '#60a5fa');
-      x.globalAlpha = cl((t - 17.25) * 2.5) * (1 - lineFade);
-      x.fillRect(px, py, 0.0045, 0.0045);
+      const ang = p.a + p.spin * d * (1 - k);
+      const angPrev = p.a + p.spin * prevD * (1 - k);
+
+      const px = mix(Math.cos(ang) * p.v * d, targetX, k);
+      const py = mix(Math.sin(ang) * p.v * d, p.u, k);
+      const tx = mix(Math.cos(angPrev) * p.v * prevD, targetX, k);
+      const ty = mix(Math.sin(angPrev) * p.v * prevD, p.u, k);
+
+      x.beginPath();
+      x.moveTo(tx, ty);
+      x.lineTo(px, py);
+      x.strokeStyle = p.s > 0
+        ? (k > 0.52 ? '#34d399' : '#fb923c')
+        : (k > 0.52 ? '#38bdf8' : '#7dd3fc');
+      x.globalAlpha = cl(rawD * 3.5) * (1 - lineFade) * 0.88;
+      x.stroke();
     }
 
     if (lineFade > 0.01) {
       for (const isRight of [false, true]) {
         x.beginPath();
-        for (let j = 0; j <= 26; j++) {
-          const v = mix(-0.32, 0.31, j / 26);
+        for (let j = 0; j <= 18; j++) {
+          const v = mix(-0.32, 0.31, j / 18);
           const px = primaryCurveX(isRight, v, 0);
           if (j === 0) x.moveTo(px, v);
           else x.lineTo(px, v);
@@ -919,7 +955,7 @@ function world(t, c) {
       const vEnd = st.isPrimary ? mix(0.31, st.vMax, absorbPrimary) : st.vMax;
 
       x.beginPath();
-      const steps = 26;
+      const steps = 16;
       for (let s = 0; s <= steps; s++) {
         const frac = s / steps;
         const v = mix(vStart, vEnd, frac);
@@ -941,22 +977,22 @@ function world(t, c) {
       }
 
       const col = alive < 0.30
-        ? 'rgba(26, 72, 54, 0.45)'
+        ? 'rgba(26, 72, 54, 0.48)'
         : st.isPrimary && absorbPrimary < 0.85
           ? `rgba(110, 231, 183, ${(0.90 - absorbPrimary * 0.28).toFixed(2)})`
           : st.radial > 0.62 && weave > 0.35
-            ? 'rgba(168, 85, 247, 0.52)'
+            ? 'rgba(168, 85, 247, 0.56)'
             : st.radial > 0.36 && weave > 0.35
-              ? 'rgba(56, 189, 248, 0.52)'
-              : 'rgba(16, 185, 129, 0.58)';
+              ? 'rgba(56, 189, 248, 0.56)'
+              : 'rgba(16, 185, 129, 0.62)';
 
       const lw = st.isPrimary
-        ? mix(0.0030, 0.0015, absorbPrimary)
-        : 0.0014 * depthShade * (0.65 + 0.45 * alive);
+        ? mix(0.0030, 0.0018, absorbPrimary)
+        : 0.0018 * depthShade * (0.65 + 0.45 * alive);
 
       x.strokeStyle = col;
       x.lineWidth = lw;
-      x.globalAlpha = (st.isPrimary ? mix(0.92, 0.62, absorbPrimary) : (0.44 + 0.56 * alive) * depthShade) * fadeLinesToTree;
+      x.globalAlpha = (st.isPrimary ? mix(0.92, 0.65, absorbPrimary) : (0.48 + 0.52 * alive) * depthShade) * fadeLinesToTree;
       x.stroke();
 
       if (alive > 0.42 && i % 3 === 0) {
@@ -973,7 +1009,7 @@ function world(t, c) {
         }
         x.fillStyle = v > 0.10 ? '#d8b4fe' : v > 0.01 ? '#7dd3fc' : '#a7f3d0';
         x.globalAlpha = alive * 0.82 * depthShade * fadeLinesToTree;
-        x.fillRect(px - 0.002, v - 0.002, 0.004, 0.004);
+        x.fillRect(px - 0.0022, v - 0.0022, 0.0044, 0.0044);
       }
     }
   }
@@ -999,10 +1035,10 @@ function frame(now) {
   }
 
   const playing = $('card').hidden;
-  const c = camera(playing ? t : 0, bass);
+  const c = camera(playing ? t : 0);
 
   rig.style.transform = playing && (Math.abs(c.tiltX) > 0.01 || Math.abs(c.tiltY) > 0.01)
-    ? `rotateX(${c.tiltX.toFixed(2)}deg) rotateY(${c.tiltY.toFixed(2)}deg) scale(1.04)`
+    ? `rotateX(${c.tiltX.toFixed(2)}deg) rotateY(${c.tiltY.toFixed(2)}deg) scale(1.09)`
     : 'none';
 
   x.clearRect(0, 0, W, H);
